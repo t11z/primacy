@@ -3,7 +3,7 @@
 **Eine interaktive 3D-Enzyklopädie dreier Sternensysteme — Sol, Proxima Centauri und Ross 128.**
 *An interactive 3D encyclopedia of three star systems — English summary below.*
 
-**▶ Live: [nullthrone.github.io/primacy](https://nullthrone.github.io/primacy/)**
+**▶ Live: [primacy.tsprock.dev](https://primacy.tsprock.dev/)**
 
 ![Saturn](docs/screenshots/hero-saturn.jpg)
 
@@ -15,15 +15,15 @@ der reale Sternenhimmel aus Katalogdaten — verpackt in eine zweisprachige Enzy
 ## Schnellstart
 
 ```bash
-git clone https://github.com/nullthrone/primacy.git
+git clone https://github.com/t11z/primacy.git
 cd primacy
 python3 -m http.server 8080     # oder jeder andere statische Server
 # → http://localhost:8080
 ```
 
 Kein Build-Schritt, keine Laufzeit-Downloads: three.js, Texturen, Sternkatalog
-und Webfonts sind gevendort, alle Assets liegen im Repo. **GitHub Pages:** Settings → Pages → „Deploy from a branch" →
-diesen Branch, Ordner `/` — fertig.
+und Webfonts sind gevendort, alle Assets liegen im Repo. **Hosting:** Vercel liefert das Repo-Wurzelverzeichnis ohne Build aus
+(`vercel.json`), live unter primacy.tsprock.dev.
 
 ## Features
 
@@ -116,7 +116,7 @@ mode. The interface is the Nullthrone Design System in dark mode — warm
 near-black ground, one brass accent, square corners, hairline structure,
 opaque surfaces — and the layout holds from iPhone to desktop, verified
 across seven device viewports by the milestone suite. No build step: clone,
-serve statically, done — or enable GitHub Pages on this branch.
+serve statically, done. Hosted on Vercel (`vercel.json`, no build step).
 
 Run it: `python3 -m http.server 8080` → `http://localhost:8080`
 
