@@ -188,19 +188,34 @@ async function scenarios(page, sleep) {
 }
 
 export default async function run({ page, shot, expect, sleep }) {
-  const fontsOk = await page.evaluate(async () => {
+  // document.fonts.check() is true for a family with no @font-face at all, so
+  // look for faces that actually loaded.
+  const fonts = await page.evaluate(async () => {
     await document.fonts.ready;
-    return document.fonts.check('500 12px Jost') && document.fonts.check('400 13px "Public Sans"');
+    await Promise.all(['300 16px Sora', '400 13px "Hanken Grotesk"', '500 10px "IBM Plex Mono"']
+      .map((f) => document.fonts.load(f)));
+    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, ''));
   });
-  expect(fontsOk, 'design-system webfonts loaded (Jost, Public Sans)');
+  const fontsOk = ['Sora', 'Hanken Grotesk', 'IBM Plex Mono'].every((f) => fonts.includes(f));
+  expect(fontsOk, `Deep Field webfonts loaded (${[...new Set(fonts)].join(', ')})`);
 
-  const theme = await page.evaluate(() => ({
-    attr: document.documentElement.dataset.theme,
-    page: getComputedStyle(document.documentElement).getPropertyValue('--surface-page').trim(),
-    accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
-  }));
+  const theme = await page.evaluate(async () => {
+    const cs = getComputedStyle(document.documentElement);
+    const release = await fetch('styles/deepfield/version.json').then((r) => r.json());
+    return {
+      attr: document.documentElement.dataset.theme,
+      tint: document.documentElement.dataset.tint,
+      register: document.documentElement.dataset.register,
+      accent: cs.getPropertyValue('--accent').trim(),
+      tintG: cs.getPropertyValue('--tint-g').trim(),
+      cssVersion: cs.getPropertyValue('--deepfield-version').trim().replace(/"/g, ''),
+      release: release.version,
+    };
+  });
   expect(theme.attr === 'dark', `dark theme pinned on <html> (${theme.attr})`);
-  expect(theme.accent.toUpperCase() === '#C89E4A', `brass accent resolves to the dark value (${theme.accent})`);
+  expect(theme.tint === 'g' && theme.register === 'compact', `tint g, compact register on <html> (${theme.tint}, ${theme.register})`);
+  expect(theme.accent && theme.accent === theme.tintG, `accent resolves to tint g (${theme.accent})`);
+  expect(theme.cssVersion === theme.release, `tokens.css matches version.json (${theme.cssVersion} / ${theme.release})`);
 
   // The page ground behind the canvas must stay the void, not a UI surface:
   // where a browser lets the page show through the canvas, a warm grey ground

@@ -1,0 +1,29 @@
+name: deepfield
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  seam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the Deep Field copy against its release
+        # styles/deepfield/ must equal dist/ of the t11z/deepfield tag named in
+        # its version.json, byte for byte.
+        run: |
+          set -euo pipefail
+          v=$(jq -r .version styles/deepfield/version.json)
+          git clone --quiet --depth 1 --branch "v$v" https://github.com/t11z/deepfield.git "$RUNNER_TEMP/deepfield"
+          ref="$RUNNER_TEMP/ref"
+          mkdir -p "$ref"
+          cp -r "$RUNNER_TEMP/deepfield/dist/tokens.css" "$RUNNER_TEMP/deepfield/dist/bundle.css" \
+            "$RUNNER_TEMP/deepfield/dist/version.json" "$RUNNER_TEMP/deepfield/dist/fonts" "$ref/"
+          diff -r "$ref" styles/deepfield
