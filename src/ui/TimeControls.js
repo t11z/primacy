@@ -1,6 +1,10 @@
 import { t, fmt } from './i18n.js';
 import { jdFromDate, dateFromJD } from '../core/TimeEngine.js';
 
+const ICON = (body) => `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const ICON_PLAY = ICON('<path d="M4 2.5v9l7.5-4.5z"/>');
+const ICON_PAUSE = ICON('<path d="M4.5 2.5v9M9.5 2.5v9"/>');
+
 /**
  * Bottom bar: play/pause, log time-lapse slider, live date, date picker,
  * "today", scale toggle.
@@ -58,7 +62,7 @@ export class TimeControls {
   }
 
   refreshStatics() {
-    this.playBtn.textContent = this.time.paused ? '▶' : '⏸';
+    this.playBtn.innerHTML = this.time.paused ? ICON_PLAY : ICON_PAUSE;
     this.playBtn.title = this.time.paused ? t('ui.pause') : t('ui.play');
     this.nowBtn.textContent = t('ui.now');
     for (const b of this.scaleBtns) {

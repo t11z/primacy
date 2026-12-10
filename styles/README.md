@@ -1,41 +1,36 @@
 # Design system
 
-Primacy's interface is the **Nullthrone Design System**, dark mode.
+Primacy's interface is **Deep Field** ([t11z/deepfield](https://github.com/t11z/deepfield)),
+dark theme, compact register, tint G.
 
 ```
-styles.css              app chrome — composes tokens, declares no raw values
-styles/tokens/*.css     vendored verbatim from the Nullthrone Design System
-assets/fonts/*.woff2    the system's webfonts, vendored (no runtime downloads)
+styles.css              app chrome: composes Deep Field tokens and --ts-* register variables
+styles/deepfield/       tokens.css, bundle.css, version.json, fonts/ copied unchanged from dist/ of a deepfield release
 ```
 
 ## The rules the chrome follows
 
-- **Dark is the brand inverted, not a second palette.** `ink` and `paper` swap
-  roles: ink becomes the light value, paper the warm near-black ground
-  (`#17161A`). Brass (`#C89E4A`) is the single accent — state, never decoration.
-- **Surfaces are opaque.** No blur, no glass, no transparency. Over a star field
-  that is also the only way text stays readable.
-- **Corners are square** (`--radius-0`), structure is 1px hairlines, and
-  **elevation is shadow — never a lighter plane.**
-- **Letterspaced caps** (Jost, `--track-caps`) are for structural labels: buttons,
-  nav items, eyebrows. Body copy is Public Sans; numbers are JetBrains Mono.
-- **Motion** is fades and small translates on one curve (`--ease`), at
-  120 / 200 / 320 ms. No bounces.
+- `<html data-theme="dark" data-tint="g" data-register="compact">` in
+  `index.html` sets theme, tint and register for the whole app. The theme is
+  pinned: the star field is dark whatever the OS prefers.
+- The tint is the project's identity, never a state. State uses `--ok` and
+  `--alert` only; a caveat (flare star, artist impression, candidate) is a
+  chip with a dashed edge, not an alert.
+- Panels follow the compact `ts-panel`: opaque `--surface`, `--line` edge,
+  `--ts-panel-r` corners. Opaque panels keep text readable over the scene.
+- Controls follow `ts-btn` / `ts-iconbtn` / `ts-seg`: pills and circles with a
+  `--line-strong` edge, sized by `--ts-ctl-h`, sentence case in `--ts-ctl-font`.
+  Labels (chips, body labels, eyebrows) are mono caps in `--ts-label`.
+- Deep Field has no icon set; the top-bar icons are line drawings in the
+  `ts-iconbtn` stroke style, built from circles, rings and dots where possible.
+- Motion (`--ease`, 120 / 200 / 320 ms) and the panel shadow (`--hud-shadow`)
+  are the app's own, since Deep Field has no tokens for them.
 
-`<html data-theme="dark">` in `index.html` pins the theme, so the app looks the
-same whatever the OS prefers. The token files still carry the light palette
-verbatim — they are copied unmodified so they can be re-synced — but nothing in
-the app selects it.
+## The one colour that is not a token
 
-## The one value that is not a token
-
-`--scene-void` (`#010208`) — the ground behind the 3D canvas. It matches what
-the scenes themselves clear to and is deliberately *not* a design-system
-surface: the system's darkest ground (`--paper`, `#17161A`) is a warm grey,
-which is right under a panel and wrong behind a star field. Where a browser
-lets the page show through the canvas, a warm grey ground washes the stars out
-entirely. `src/core/Engine.js` clears the renderer to the same value, so the
-void holds whichever layer ends up painting it.
+`--scene-void` (`#010208`) is the ground behind the 3D canvas. It matches what
+the scenes clear to (`src/core/Engine.js`), so the page and the renderer paint
+the same void whichever layer shows.
 
 ## Layout
 
@@ -55,12 +50,10 @@ panel again. `env(safe-area-inset-*)` is honoured throughout.
 fails on any element whose content spills out of its box, leaves the viewport,
 or collides with a bar. Run it with `npm run verify`.
 
-## Re-syncing
+## Updating Deep Field
 
-Copy the design system's `tokens/*.css` over `styles/tokens/` — except
-`fonts.css`, which is generated locally so the fonts load from the repo instead
-of a CDN:
-
-```bash
-npm run fetch-fonts    # rewrites assets/fonts/ + styles/tokens/fonts.css
-```
+Copy `tokens.css`, `bundle.css`, `version.json` and `fonts/` from `dist/` of the
+new deepfield tag over `styles/deepfield/`, unchanged. The `deepfield` workflow
+fails when the copy differs from the tag named in `version.json`, and
+`m11-responsive` checks that `--deepfield-version` in `tokens.css` matches
+`version.json` and that the accent resolves to tint G.

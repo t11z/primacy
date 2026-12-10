@@ -67,14 +67,12 @@ Deep-Links funktionieren: `#/proxima/proxima-b?lang=en&scale=true`
 
 ## Oberfläche
 
-Die Oberfläche ist das **Nullthrone Design System** in seiner Dark-Mode-Variante:
-warmes Fast-Schwarz (`#17161A`) als Grund, Messing (`#C89E4A`) als einziger
-Akzent, quadratische Ecken, 1px-Haarlinien als Struktur, gesperrte Versalien
-(Jost) für Labels, Public Sans für Fließtext, JetBrains Mono für Zahlen.
-Flächen sind deckend — kein Blur, keine Transparenz, kein Glas: Tiefe entsteht
-ausschließlich über Schatten. Die Tokens liegen unverändert unter
-`styles/tokens/`, die Webfonts gevendort unter `assets/fonts/`; Details und
-Re-Sync in [styles/README.md](styles/README.md).
+Die Oberfläche ist das Designsystem **Deep Field** ([t11z/deepfield](https://github.com/t11z/deepfield))
+im dunklen Theme, Register Compact, Tönung G (Gold): Sora für Titel, Hanken
+Grotesk für Text, IBM Plex Mono für Labels und Zahlen, deckende Panels über dem
+Sternfeld. `tokens.css`, `bundle.css` und die Webfonts liegen unverändert unter
+`styles/deepfield/`; ein CI-Schritt vergleicht sie mit dem Release-Tag aus
+`version.json`. Details und Update in [styles/README.md](styles/README.md).
 
 Das Layout sitzt von iPhone bis Desktop: die Kopfleiste klappt ihren
 System-Umschalter ab 1180px in eine zweite Zeile, der linke Baum weicht ab
@@ -112,9 +110,8 @@ auroras on demand; Ross 128 stays demonstratively quiet. Exoplanet surfaces
 are labeled artistic interpretations, and an honesty mode strips them back
 to what the data actually supports. Bilingual UI (German/English), didactic
 vs. true scale, guided tours, size comparison, probe trajectories, photo
-mode. The interface is the Nullthrone Design System in dark mode — warm
-near-black ground, one brass accent, square corners, hairline structure,
-opaque surfaces — and the layout holds from iPhone to desktop, verified
+mode. The interface is the Deep Field design system (dark theme, compact
+register, tint G) with opaque panels over the star field, and the layout holds from iPhone to desktop, verified
 across seven device viewports by the milestone suite. No build step: clone,
 serve statically, done. Hosted on Vercel (`vercel.json`, no build step).
 

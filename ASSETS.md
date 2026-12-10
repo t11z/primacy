@@ -9,20 +9,12 @@ assets keep their own licenses:
 | --- | --- | --- |
 | `vendor/three/` | [three.js](https://github.com/mrdoob/three.js) 0.185.1 via npm | MIT |
 
-## Fonts (`assets/fonts/`)
+## Fonts (`styles/deepfield/fonts/`)
 
-Fetched by `tools/fetch-fonts.mjs` (`npm run fetch-fonts`); the `latin` and
-`latin-ext` subsets of each family, vendored so the site makes no runtime
-requests. `assets/fonts/manifest.json` records the exact source URL per file.
-
-| Files | Family | Source | License |
-| --- | --- | --- | --- |
-| `jost-*` | Jost — display, headings, all-caps labels | [Google Fonts](https://fonts.google.com/specimen/Jost) (Owen Earl / indestructible type*) | SIL OFL 1.1 |
-| `public-sans-*` | Public Sans — body and UI text | [Google Fonts](https://fonts.google.com/specimen/Public+Sans) (USWDS) | SIL OFL 1.1 |
-| `jetbrains-mono-*` | JetBrains Mono — figures, dates, code | [Google Fonts](https://fonts.google.com/specimen/JetBrains+Mono) (JetBrains) | SIL OFL 1.1 |
-
-The three families are the typographic foundation of the Nullthrone Design
-System; see `styles/README.md`.
+Part of the vendored Deep Field release (see `styles/README.md`), copied
+unchanged from `dist/fonts/` of [t11z/deepfield](https://github.com/t11z/deepfield):
+Sora (titles), Hanken Grotesk (body and UI), IBM Plex Mono (labels, figures).
+All SIL OFL 1.1; the licence text ships as `styles/deepfield/fonts/OFL.txt`.
 
 ## Textures (`assets/textures/`)
 

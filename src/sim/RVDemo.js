@@ -28,18 +28,18 @@ export class RVDemo {
 
   /**
    * The chart paints with the design-system tokens rather than its own
-   * hexes: ink for the data, brass for the live marker, hairlines for the
+   * hexes: ink for the data, accent for the live marker, hairlines for the
    * grid. Re-read on show so a theme change is picked up.
    */
   readTokens() {
     const cs = getComputedStyle(document.documentElement);
     const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
     this.c = {
-      data: v('--ink-950', '#EFEDE7'),
-      marker: v('--brass-500', '#C89E4A'),
-      grid: v('--ink-300', '#4C4952'),
-      gridFaint: v('--ink-200', '#33313A'),
-      label: v('--ink-500', '#8A8781'),
+      data: v('--ink', '#f2f5fa'),
+      marker: v('--accent', '#d4bd67'),
+      grid: v('--line-strong', '#d3deee73'),
+      gridFaint: v('--line', '#d3deee33'),
+      label: v('--muted', '#9aa7bd'),
       mono: v('--font-mono', 'ui-monospace, monospace'),
     };
   }
@@ -82,7 +82,7 @@ export class RVDemo {
     // Planet and star on opposite sides of the barycenter.
     const px = cx + Math.cos(a) * orbR, py = cy + Math.sin(a) * orbR;
     const sx = cx - Math.cos(a) * starWobble, sy = cy - Math.sin(a) * starWobble;
-    // Flat marks, no glows: the planet in brass, the star as an ink disc.
+    // Flat marks, no glows: the planet in accent, the star as an ink disc.
     ctx.fillStyle = c.marker;
     ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = c.data;
